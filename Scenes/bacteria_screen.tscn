@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://k5u4yq174gjk"]
+
+[ext_resource type="Script" uid="uid://cefw15nlcepsk" path="res://Scripts/gamemanager.gd" id="1_tl2h3"]
+[ext_resource type="Script" uid="uid://cgsmhaxafh6jo" path="res://Scripts/slider.gd" id="2_w1utg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bo1nx"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jjgbg"]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_jjvhh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kry3j"]
+size = Vector2(1024, 1024)
+
+[node name="bacteria_screen" type="Node2D"]
+
+[node name="Left World Border" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_bo1nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left World Border"]
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_jjgbg")
+
+[node name="Top World Border" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_bo1nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top World Border"]
+rotation = 3.14159
+shape = SubResource("WorldBoundaryShape2D_jjgbg")
+
+[node name="Bottom World Border" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_bo1nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom World Border"]
+position = Vector2(592, 650)
+shape = SubResource("WorldBoundaryShape2D_jjgbg")
+
+[node name="Right World Border" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_bo1nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right World Border"]
+position = Vector2(1154, 503)
+rotation = -1.5708
+shape = SubResource("WorldBoundaryShape2D_jjgbg")
+
+[node name="Gamemanager" type="Node" parent="."]
+script = ExtResource("1_tl2h3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(256, 64)
+scale = Vector2(0.25, 0.25)
+texture = SubResource("ExternalTexture_jjvhh")
+script = ExtResource("2_w1utg")
+metadata/_edit_group_ = true
+
+[node name="Area2D" type="Area2D" parent="Sprite2D"]
+scale = Vector2(0.25, 0.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+shape = SubResource("RectangleShape2D_kry3j")
+
+[node name="Button" type="Button" parent="."]
+z_index = 1
+offset_left = 1056.0
+offset_top = 48.0
+offset_right = 1135.0
+offset_bottom = 79.0
+text = "AIP"
+
+[connection signal="mouse_entered" from="Sprite2D/Area2D" to="Sprite2D" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Sprite2D/Area2D" to="Sprite2D" method="_on_area_2d_mouse_exited"]
+[connection signal="button_down" from="Button" to="Gamemanager" method="_on_button_button_down"]

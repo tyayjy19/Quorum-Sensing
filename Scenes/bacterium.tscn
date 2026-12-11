@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://c70if76rfr7iq"]
+
+[ext_resource type="Texture2D" uid="uid://4dbyyvoew2ci" path="res://Assets/AIP sprite sheet.png" id="1_ra5ka"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4vdxs"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4vdxs"]
+radius = 40.0
+height = 96.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7mpk"]
+atlas = ExtResource("1_ra5ka")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n47ag"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7mpk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="RigidBody2D" type="RigidBody2D"]
+mass = 0.001
+physics_material_override = SubResource("PhysicsMaterial_4vdxs")
+gravity_scale = 0.0
+custom_integrator = true
+linear_damp_mode = 1
+angular_damp_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_4vdxs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 8)
+scale = Vector2(0.21875, 0.21875)
+sprite_frames = SubResource("SpriteFrames_n47ag")

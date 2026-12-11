@@ -1,0 +1,307 @@
+[gd_scene load_steps=28 format=3 uid="uid://dn0ymhyudco0j"]
+
+[ext_resource type="Script" uid="uid://gi5dgiiseqg" path="res://Scripts/qsm_spawn.gd" id="1_smxv7"]
+[ext_resource type="Texture2D" uid="uid://4dbyyvoew2ci" path="res://Assets/AIP sprite sheet.png" id="2_0qn8i"]
+[ext_resource type="Script" uid="uid://gufp02vvxctd" path="res://Scripts/transport.gd" id="2_1uulk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eye5f"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1024, 1536, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ba7p5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eye5f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_smxv7"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0qn8i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeuph"]
+size = Vector2(96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uulk"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tng3"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p828p"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e08d1"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x38n0"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x6mik"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1uulk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tng3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p828p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e08d1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x38n0")
+}],
+"loop": false,
+"name": &"pass through",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qn8i"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1024, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6mik"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(0, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qfb8"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(512, 1024, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eye5f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qn8i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6mik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qfb8")
+}],
+"loop": false,
+"name": &"pass through",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0qn8i"]
+size = Vector2(176, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ba7p5"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1536, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pbbv"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(0, 1536, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cgeyh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ba7p5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pbbv")
+}],
+"loop": false,
+"name": &"pass through",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uulk"]
+size = Vector2(128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgeyh"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1536, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjn1d"]
+atlas = ExtResource("2_0qn8i")
+region = Rect2(1536, 1536, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jt8hw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgeyh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjn1d")
+}],
+"loop": false,
+"name": &"pass_through",
+"speed": 5.0
+}]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_0qn8i"]
+b = Vector2(1152, 0)
+
+[node name="molecule_screen" type="Node2D"]
+
+[node name="qsm_spawn" type="Node2D" parent="."]
+position = Vector2(176, 416)
+script = ExtResource("1_smxv7")
+qsm = "res://Scenes/qsm.tscn"
+type = "AIP_internal"
+force = Vector2(0, -20)
+offset = Vector2(0, -30)
+
+[node name="timer" type="Timer" parent="qsm_spawn"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="qsm_spawn"]
+scale = Vector2(0.28125, 0.28125)
+sprite_frames = SubResource("SpriteFrames_ba7p5")
+
+[node name="qsm_spawn2" type="Node2D" parent="."]
+position = Vector2(920, -40)
+script = ExtResource("1_smxv7")
+qsm = "res://Scenes/qsm_part_2.tscn"
+type = "AIP_external"
+force = Vector2(0, 20)
+
+[node name="timer" type="Timer" parent="qsm_spawn2"]
+
+[node name="Left World Border" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_smxv7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left World Border"]
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_0qn8i")
+
+[node name="Bottom World Border" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_smxv7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom World Border"]
+position = Vector2(592, 648)
+shape = SubResource("WorldBoundaryShape2D_0qn8i")
+
+[node name="Right World Border" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_smxv7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right World Border"]
+position = Vector2(1154, 503)
+rotation = -1.5708
+shape = SubResource("WorldBoundaryShape2D_0qn8i")
+
+[node name="Button" type="Button" parent="."]
+z_index = 1
+offset_left = 1064.0
+offset_top = 32.0
+offset_right = 1135.0
+offset_bottom = 63.0
+text = "menu"
+
+[node name="Transport" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+position = Vector2(184, 160)
+script = ExtResource("2_1uulk")
+molecule_parent = NodePath("../qsm_spawn")
+exit_molecule = "res://Scenes/qsm_part_2.tscn"
+offset = Vector2(0, -50)
+force = Vector2(0, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport"]
+shape = SubResource("RectangleShape2D_qeuph")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport"]
+scale = Vector2(0.21875, 0.21875)
+sprite_frames = SubResource("SpriteFrames_x6mik")
+animation = &"pass through"
+
+[node name="Transport2" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+position = Vector2(816, 160)
+script = ExtResource("2_1uulk")
+molecule_parent = NodePath("../qsm_spawn2")
+exit_molecule = "res://Scenes/rr.tscn"
+offset = Vector2(0, 50)
+force = Vector2(0, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport2"]
+shape = SubResource("RectangleShape2D_qeuph")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport2"]
+scale = Vector2(0.21875, 0.21875)
+sprite_frames = SubResource("SpriteFrames_eye5f")
+animation = &"pass through"
+
+[node name="Transport3" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+position = Vector2(688, 424)
+script = ExtResource("2_1uulk")
+molecule_parent = NodePath("../Transport2")
+exit_molecule = "res://Scenes/rna.tscn"
+offset = Vector2(-50, 0)
+force = Vector2(-20, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport3"]
+shape = SubResource("RectangleShape2D_0qn8i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport3"]
+scale = Vector2(0.46875, 0.46875)
+sprite_frames = SubResource("SpriteFrames_cgeyh")
+
+[node name="Transport4" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+position = Vector2(176, 424)
+script = ExtResource("2_1uulk")
+molecule_parent = NodePath("../Transport3")
+exit_molecule = "res://Scenes/qsm.tscn"
+offset = Vector2(0, -30)
+force = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport4"]
+position = Vector2(8, -8)
+shape = SubResource("RectangleShape2D_1uulk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport4"]
+scale = Vector2(0.46875, 0.46875)
+sprite_frames = SubResource("SpriteFrames_jt8hw")
+animation = &"pass_through"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("SegmentShape2D_0qn8i")
+
+[connection signal="timeout" from="qsm_spawn/timer" to="qsm_spawn" method="_on_timer_timeout"]
+[connection signal="timeout" from="qsm_spawn2/timer" to="qsm_spawn2" method="_on_timer_timeout"]
+[connection signal="button_down" from="Button" to="qsm_spawn" method="_on_button_button_down"]
+[connection signal="body_entered" from="Transport" to="qsm_spawn" method="_on_transport_body_entered"]
+[connection signal="body_entered" from="Transport2" to="qsm_spawn" method="_on_transport_body_entered"]
+[connection signal="body_entered" from="Transport3" to="qsm_spawn" method="_on_transport_body_entered"]
+[connection signal="body_entered" from="Transport4" to="qsm_spawn" method="_on_transport_body_entered"]
