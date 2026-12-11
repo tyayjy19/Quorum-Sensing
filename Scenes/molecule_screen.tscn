@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://dn0ymhyudco0j"]
+[gd_scene format=3 uid="uid://dn0ymhyudco0j"]
 
 [ext_resource type="Script" uid="uid://gi5dgiiseqg" path="res://Scripts/qsm_spawn.gd" id="1_smxv7"]
 [ext_resource type="Texture2D" uid="uid://4dbyyvoew2ci" path="res://Assets/AIP sprite sheet.png" id="2_0qn8i"]
@@ -14,10 +14,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eye5f")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_0qn8i"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_smxv7"]
 friction = 0.0
@@ -54,7 +56,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1uulk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -71,7 +73,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x38n0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"pass through",
 "speed": 5.0
 }]
@@ -94,7 +96,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0qn8i")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -105,7 +107,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1qfb8")
 }],
-"loop": false,
+"loop": 0,
 "name": &"pass through",
 "speed": 3.0
 }]
@@ -127,7 +129,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ba7p5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -135,7 +137,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6pbbv")
 }],
-"loop": false,
+"loop": 0,
 "name": &"pass through",
 "speed": 1.0
 }]
@@ -157,7 +159,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cgeyh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -165,7 +167,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vjn1d")
 }],
-"loop": false,
+"loop": 0,
 "name": &"pass_through",
 "speed": 5.0
 }]
@@ -173,54 +175,64 @@ animations = [{
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_0qn8i"]
 b = Vector2(1152, 0)
 
-[node name="molecule_screen" type="Node2D"]
+[node name="molecule_screen" type="Node2D" unique_id=172237070]
 
-[node name="qsm_spawn" type="Node2D" parent="."]
+[node name="qsm_spawn" type="Node2D" parent="." unique_id=1274573396 node_paths=PackedStringArray("button")]
 position = Vector2(176, 416)
 script = ExtResource("1_smxv7")
 qsm = "res://Scenes/qsm.tscn"
 type = "AIP_internal"
 force = Vector2(0, -20)
 offset = Vector2(0, -30)
+screen = "res://Scenes/molecule_screen.tscn"
+button = NodePath("../Button")
 
-[node name="timer" type="Timer" parent="qsm_spawn"]
+[node name="timer" type="Timer" parent="qsm_spawn" unique_id=1913050323]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="qsm_spawn"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="qsm_spawn" unique_id=761455058]
 scale = Vector2(0.28125, 0.28125)
 sprite_frames = SubResource("SpriteFrames_ba7p5")
 
-[node name="qsm_spawn2" type="Node2D" parent="."]
+[node name="qsm_spawn2" type="Node2D" parent="." unique_id=707005563 node_paths=PackedStringArray("button")]
 position = Vector2(920, -40)
 script = ExtResource("1_smxv7")
 qsm = "res://Scenes/qsm_part_2.tscn"
 type = "AIP_external"
 force = Vector2(0, 20)
+screen = "res://Scenes/molecule_screen.tscn"
+button = NodePath("../Button")
 
-[node name="timer" type="Timer" parent="qsm_spawn2"]
+[node name="timer" type="Timer" parent="qsm_spawn2" unique_id=1355280782]
 
-[node name="Left World Border" type="StaticBody2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="qsm_spawn2" unique_id=1444620963]
+z_index = -1
+position = Vector2(-344, 200)
+scale = Vector2(4.5, 0.0625)
+texture = SubResource("ExternalTexture_0qn8i")
+
+[node name="Left World Border" type="StaticBody2D" parent="." unique_id=1377390009]
 physics_material_override = SubResource("PhysicsMaterial_smxv7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Left World Border"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left World Border" unique_id=1768932425]
 rotation = 1.5708
 shape = SubResource("WorldBoundaryShape2D_0qn8i")
 
-[node name="Bottom World Border" type="StaticBody2D" parent="."]
+[node name="Bottom World Border" type="StaticBody2D" parent="." unique_id=470860659]
 physics_material_override = SubResource("PhysicsMaterial_smxv7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom World Border"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom World Border" unique_id=398710726]
 position = Vector2(592, 648)
 shape = SubResource("WorldBoundaryShape2D_0qn8i")
 
-[node name="Right World Border" type="StaticBody2D" parent="."]
+[node name="Right World Border" type="StaticBody2D" parent="." unique_id=1453266789]
 physics_material_override = SubResource("PhysicsMaterial_smxv7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Right World Border"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right World Border" unique_id=1361646779]
 position = Vector2(1154, 503)
 rotation = -1.5708
 shape = SubResource("WorldBoundaryShape2D_0qn8i")
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=1504502336]
 z_index = 1
 offset_left = 1064.0
 offset_top = 32.0
@@ -228,7 +240,7 @@ offset_right = 1135.0
 offset_bottom = 63.0
 text = "menu"
 
-[node name="Transport" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+[node name="Transport" type="Area2D" parent="." unique_id=1045431682 node_paths=PackedStringArray("molecule_parent")]
 position = Vector2(184, 160)
 script = ExtResource("2_1uulk")
 molecule_parent = NodePath("../qsm_spawn")
@@ -236,15 +248,15 @@ exit_molecule = "res://Scenes/qsm_part_2.tscn"
 offset = Vector2(0, -50)
 force = Vector2(0, -10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport" unique_id=1586234233]
 shape = SubResource("RectangleShape2D_qeuph")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport" unique_id=801721446]
 scale = Vector2(0.21875, 0.21875)
 sprite_frames = SubResource("SpriteFrames_x6mik")
 animation = &"pass through"
 
-[node name="Transport2" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+[node name="Transport2" type="Area2D" parent="." unique_id=576835880 node_paths=PackedStringArray("molecule_parent")]
 position = Vector2(816, 160)
 script = ExtResource("2_1uulk")
 molecule_parent = NodePath("../qsm_spawn2")
@@ -252,15 +264,15 @@ exit_molecule = "res://Scenes/rr.tscn"
 offset = Vector2(0, 50)
 force = Vector2(0, 20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport2" unique_id=1566012617]
 shape = SubResource("RectangleShape2D_qeuph")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport2"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport2" unique_id=613366995]
 scale = Vector2(0.21875, 0.21875)
 sprite_frames = SubResource("SpriteFrames_eye5f")
 animation = &"pass through"
 
-[node name="Transport3" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+[node name="Transport3" type="Area2D" parent="." unique_id=345110185 node_paths=PackedStringArray("molecule_parent")]
 position = Vector2(688, 424)
 script = ExtResource("2_1uulk")
 molecule_parent = NodePath("../Transport2")
@@ -268,14 +280,14 @@ exit_molecule = "res://Scenes/rna.tscn"
 offset = Vector2(-50, 0)
 force = Vector2(-20, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport3" unique_id=448096003]
 shape = SubResource("RectangleShape2D_0qn8i")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport3"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport3" unique_id=1290863388]
 scale = Vector2(0.46875, 0.46875)
 sprite_frames = SubResource("SpriteFrames_cgeyh")
 
-[node name="Transport4" type="Area2D" parent="." node_paths=PackedStringArray("molecule_parent")]
+[node name="Transport4" type="Area2D" parent="." unique_id=867254272 node_paths=PackedStringArray("molecule_parent")]
 position = Vector2(176, 424)
 script = ExtResource("2_1uulk")
 molecule_parent = NodePath("../Transport3")
@@ -283,19 +295,19 @@ exit_molecule = "res://Scenes/qsm.tscn"
 offset = Vector2(0, -30)
 force = Vector2(0, -20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transport4" unique_id=297959244]
 position = Vector2(8, -8)
 shape = SubResource("RectangleShape2D_1uulk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport4"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Transport4" unique_id=1539349083]
 scale = Vector2(0.46875, 0.46875)
 sprite_frames = SubResource("SpriteFrames_jt8hw")
 animation = &"pass_through"
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1133923585]
 position = Vector2(0, 160)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=673852565]
 shape = SubResource("SegmentShape2D_0qn8i")
 
 [connection signal="timeout" from="qsm_spawn/timer" to="qsm_spawn" method="_on_timer_timeout"]

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://6bseync54ej2"]
+
+[ext_resource type="Script" uid="uid://4pnh4oudx26v" path="res://Scripts/qsm.gd" id="1_70nvq"]
+[ext_resource type="Texture2D" uid="uid://cdbuad5fcmbc1" path="res://Assets/More sprites.png" id="2_8xdrm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_16mrm"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_706ti"]
+radius = 24.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji5vh"]
+atlas = ExtResource("2_8xdrm")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rr2rg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji5vh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ahl" type="RigidBody2D" unique_id=390991268]
+physics_material_override = SubResource("PhysicsMaterial_16mrm")
+gravity_scale = 0.0
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_70nvq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042333864]
+shape = SubResource("CircleShape2D_706ti")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=184492321]
+scale = Vector2(0.125, 0.12500001)
+sprite_frames = SubResource("SpriteFrames_rr2rg")

@@ -9,12 +9,14 @@ var rate := 1.0
 var change_x := false
 var change_y := false
 @export var offset: Vector2
+@export var screen: String
+@export var button: Node
 
 func _ready() -> void:
+	button.button_down.connect(_on_button_button_down)
 	config.load("user://concentrations.cfg")
 	for section in config.get_sections():
 		concentration = config.get_value(section, "amount")
-		print(concentration)
 	match type:
 		"AIP_internal":
 			if concentration > 75: rate = 1
@@ -49,5 +51,5 @@ func _on_timer_timeout() -> void:
 func _on_button_button_down() -> void:
 	var bacteria_screen = load("res://Scenes/bacteria_screen.tscn").instantiate()
 	get_tree().root.add_child(bacteria_screen)
-	get_node("/root/molecule_screen").free()
+	get_node(screen).queue_free()
 	

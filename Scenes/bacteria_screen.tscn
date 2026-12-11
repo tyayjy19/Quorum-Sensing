@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://k5u4yq174gjk"]
+[gd_scene format=3 uid="uid://k5u4yq174gjk"]
 
 [ext_resource type="Script" uid="uid://cefw15nlcepsk" path="res://Scripts/gamemanager.gd" id="1_tl2h3"]
 [ext_resource type="Script" uid="uid://cgsmhaxafh6jo" path="res://Scripts/slider.gd" id="2_w1utg"]
@@ -14,41 +14,41 @@ bounce = 1.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kry3j"]
 size = Vector2(1024, 1024)
 
-[node name="bacteria_screen" type="Node2D"]
+[node name="bacteria_screen" type="Node2D" unique_id=1918667811]
 
-[node name="Left World Border" type="StaticBody2D" parent="."]
+[node name="Left World Border" type="StaticBody2D" parent="." unique_id=1206583985]
 physics_material_override = SubResource("PhysicsMaterial_bo1nx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Left World Border"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left World Border" unique_id=602935315]
 rotation = 1.5708
 shape = SubResource("WorldBoundaryShape2D_jjgbg")
 
-[node name="Top World Border" type="StaticBody2D" parent="."]
+[node name="Top World Border" type="StaticBody2D" parent="." unique_id=606497002]
 physics_material_override = SubResource("PhysicsMaterial_bo1nx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Top World Border"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top World Border" unique_id=823091279]
 rotation = 3.14159
 shape = SubResource("WorldBoundaryShape2D_jjgbg")
 
-[node name="Bottom World Border" type="StaticBody2D" parent="."]
+[node name="Bottom World Border" type="StaticBody2D" parent="." unique_id=620466929]
 physics_material_override = SubResource("PhysicsMaterial_bo1nx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom World Border"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom World Border" unique_id=89885567]
 position = Vector2(592, 650)
 shape = SubResource("WorldBoundaryShape2D_jjgbg")
 
-[node name="Right World Border" type="StaticBody2D" parent="."]
+[node name="Right World Border" type="StaticBody2D" parent="." unique_id=2057355476]
 physics_material_override = SubResource("PhysicsMaterial_bo1nx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Right World Border"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right World Border" unique_id=214903691]
 position = Vector2(1154, 503)
 rotation = -1.5708
 shape = SubResource("WorldBoundaryShape2D_jjgbg")
 
-[node name="Gamemanager" type="Node" parent="."]
+[node name="Gamemanager" type="Node" parent="." unique_id=2080495049]
 script = ExtResource("1_tl2h3")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=481242085]
 z_index = 1
 position = Vector2(256, 64)
 scale = Vector2(0.25, 0.25)
@@ -56,13 +56,13 @@ texture = SubResource("ExternalTexture_jjvhh")
 script = ExtResource("2_w1utg")
 metadata/_edit_group_ = true
 
-[node name="Area2D" type="Area2D" parent="Sprite2D"]
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=1843397055]
 scale = Vector2(0.25, 0.25)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1881455717]
 shape = SubResource("RectangleShape2D_kry3j")
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=208042409]
 z_index = 1
 offset_left = 1056.0
 offset_top = 48.0
@@ -70,6 +70,14 @@ offset_right = 1135.0
 offset_bottom = 79.0
 text = "AIP"
 
+[node name="Button2" type="Button" parent="." unique_id=702607225]
+offset_left = 1056.0
+offset_top = 96.0
+offset_right = 1136.0
+offset_bottom = 127.0
+text = "AHL"
+
 [connection signal="mouse_entered" from="Sprite2D/Area2D" to="Sprite2D" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Sprite2D/Area2D" to="Sprite2D" method="_on_area_2d_mouse_exited"]
 [connection signal="button_down" from="Button" to="Gamemanager" method="_on_button_button_down"]
+[connection signal="button_down" from="Button2" to="Gamemanager" method="_on_button_2_button_down"]

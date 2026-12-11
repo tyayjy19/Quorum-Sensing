@@ -27,10 +27,12 @@ func _add_bacteria() -> void:
 		
 
 func _on_button_button_down() -> void:
-	end_scene()
-
-func end_scene() -> void:
 	var molecule_screen = load("res://Scenes/molecule_screen.tscn").instantiate()
 	get_tree().root.add_child(molecule_screen)
-	get_node("/root/bacteria_screen").free()
+	get_node("/root/bacteria_screen").queue_free()
 	
+
+func _on_button_2_button_down() -> void:
+	var ahl_screen = load("res://Scenes/ahl_screen.tscn").instantiate()
+	get_tree().root.add_child(ahl_screen)
+	get_node("/root/bacteria_screen").queue_free()
